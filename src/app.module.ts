@@ -1,10 +1,9 @@
 import { Module } from '@nestjs/common';
 import { AppController } from './app.controller';
-import { AppService } from './app.service';
-import { CardsController } from './cards/cards.controller';
 import { CardsModule } from './cards/cards.module';
 import { SequelizeModule } from '@nestjs/sequelize';
 import { ConfigModule } from '@nestjs/config';
+import { AppService } from './app.service';
 
 ConfigModule.forRoot();
 const baseName = process?.env?.BASE_NAME;
@@ -25,7 +24,7 @@ const password = process?.env?.PASSWORD;
     }),
     CardsModule,
   ],
-  controllers: [AppController, CardsController],
+  controllers: [AppController],
   providers: [AppService],
 })
 export class AppModule {}

@@ -1,6 +1,7 @@
 import { Injectable } from '@nestjs/common';
 import { InjectModel } from '@nestjs/sequelize';
 import { Cards } from './cards.model';
+import { Card } from './dto/card.type';
 
 @Injectable()
 export class CardsService {
@@ -8,7 +9,6 @@ export class CardsService {
     @InjectModel(Cards)
     private cardsModel: typeof Cards,
   ) {}
-
   async findAll(): Promise<Cards[]> {
     return this.cardsModel.findAll();
   }
@@ -21,7 +21,10 @@ export class CardsService {
     });
   }
 
-  async createCards(card: Cards): Promise<Cards> {
+  async createCard(card: Card): Promise<Cards> {
     return this.cardsModel.create(card);
+  }
+  async deleteCard(id: number): Promise<number> {
+    return this.cardsModel.destroy({ where: { id } });
   }
 }
